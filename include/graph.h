@@ -4,17 +4,14 @@
 #include <stddef.h>
 
 typedef struct {
-    size_t vertex_count;
-    unsigned char *adjacency;
-    char **names;
+    size_t computer_count;
+    unsigned char *adjacency_matrix;
 } Graph;
 
-Graph *graph_create(size_t vertex_count);
+Graph *graph_create(size_t computer_count);
 void graph_destroy(Graph *graph);
-int graph_add_edge(Graph *graph, size_t from, size_t to, int directed);
-int graph_has_edge(const Graph *graph, size_t from, size_t to);
-int graph_set_name(Graph *graph, size_t vertex, const char *name);
-const char *graph_get_name(const Graph *graph, size_t vertex);
-int graph_load_file(Graph *graph, const char *path);
+/* Returns 0 when added, 1 when already connected, and -1 for invalid IDs. */
+int graph_add_connection(Graph *graph, size_t first, size_t second);
+int graph_has_connection(const Graph *graph, size_t first, size_t second);
 
 #endif
