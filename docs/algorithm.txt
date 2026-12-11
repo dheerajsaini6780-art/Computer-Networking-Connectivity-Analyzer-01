@@ -1,21 +1,31 @@
-Network format
---------------
-The input begins with two integers: vertex_count edge_count. Each following
-line contains two zero-based vertex indexes describing an undirected link.
-Node names default to Node0, Node1, and so on.
+Computer Network Connectivity Analyzer
+======================================
+
+The user first initializes a network by choosing a number of computers. Their
+IDs are 0 through n - 1. A zero-filled adjacency matrix stores the connections.
+Adding a link between A and B sets matrix[A][B] and matrix[B][A] to 1.
 
 Breadth-first search (BFS)
 -------------------------
-Start at vertex 0, mark it visited, and add it to a FIFO queue. Repeatedly
-remove the queue front and enqueue each unvisited neighbor. Runtime: O(V^2)
-with this adjacency-matrix representation; memory: O(V).
+Mark the selected computer visited and add it to a queue. Repeatedly remove the
+front computer, display it, and add each unvisited neighbor to the back. The
+queue ensures that computers are visited level by level.
 
 Depth-first search (DFS)
------------------------
-Start at vertex 0 and recursively visit each unvisited neighbor. Runtime:
-O(V^2); memory: O(V) for visited state and recursion.
+------------------------
+Mark and display the selected computer. Recursively visit each unvisited
+neighbor before returning to the previous computer.
 
-Connectivity
-------------
-Repeated BFS from each unvisited vertex counts connected components. An
-undirected network is connected when it has exactly one component.
+Path check
+----------
+Run BFS from the chosen source. If the destination is reached, a communication
+path exists; otherwise the computers are in separate groups.
+
+Connected components
+--------------------
+Scan computer IDs in order. For each unvisited computer, run BFS and display
+all computers reached by that search as one group. Each computer is listed once.
+
+The adjacency matrix uses O(n^2) memory. BFS and DFS take O(n^2) time with this
+matrix representation. BFS uses O(n) queue and visited memory; recursive DFS
+uses O(n) visited memory and call stack space.

@@ -1,5 +1,6 @@
 {
+  "code-runner.runInTerminal": true,
   "code-runner.executorMap": {
-    "c": "cd \"$workspaceRoot\" && gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude main.c src/graph.c src/bfs.c src/dfs.c src/connectivity.c src/network_stats.c src/file_handler.c -o analyzer.exe && analyzer.exe"
+    "c": "cd \"$workspaceRoot\" && gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude main.c src/graph.c src/bfs.c src/dfs.c src/connectivity.c -o analyzer.exe && analyzer.exe"
   }
 }

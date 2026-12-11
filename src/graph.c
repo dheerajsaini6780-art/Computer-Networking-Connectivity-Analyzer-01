@@ -1,8 +1,12 @@
 #include "graph.h"
+#include <stdint.h>
 #include <stdlib.h>
 
 Graph *graph_create(size_t computer_count) {
     if (computer_count == 0) {
+        return NULL;
+    }
+    if (computer_count > SIZE_MAX / computer_count) {
         return NULL;
     }
 
@@ -11,8 +15,8 @@ Graph *graph_create(size_t computer_count) {
         return NULL;
     }
 
-    /* calloc checks the multiplication and clears every matrix cell to zero. */
-    graph->adjacency_matrix = calloc(computer_count, computer_count);
+    size_t cell_count = computer_count * computer_count;
+    graph->adjacency_matrix = calloc(cell_count, sizeof(*graph->adjacency_matrix));
     if (graph->adjacency_matrix == NULL) {
         free(graph);
         return NULL;

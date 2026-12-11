@@ -1,27 +1,54 @@
 # Computer Network Connectivity Analyzer
 
-A small C11 command-line project for exploring an undirected network graph.
-It runs BFS and DFS from node 0, reports connected components, and summarizes
-node and link statistics.
+A beginner friendly, menu driven C program for studying whether computers in a
+network can communicate. The program stores bidirectional connections in an
+adjacency matrix and uses BFS and DFS to explore the network.
 
-## Build and run
+## Features
 
-```sh
-make
-./analyzer [path/to/network.txt]
+- Initialize or reset a network with 1 to 1000 computers (IDs start at 0).
+- Add bidirectional connections and reject duplicate or self connections.
+- Display the adjacency matrix.
+- Run BFS or DFS from a computer chosen by the user.
+- Check whether a path exists between two chosen computers.
+- List every connected component.
+- Validate menu choices and computer IDs.
+
+## Compile and run
+
+From the project folder, compile all source files:
+
+```powershell
+gcc -std=c11 -Wall -Wextra -Wpedantic -Iinclude main.c src/graph.c src/bfs.c src/dfs.c src/connectivity.c -o analyzer.exe
 ```
 
-The default input is `data/network.txt`. Its first line is `node_count edge_count`;
-the remaining lines are zero-based endpoint pairs. Reports are written to
-`output/`. Run the executable from the project root so these paths resolve.
+Then start the program:
 
-## Project layout
+```powershell
+.\analyzer.exe
+```
 
-- `include/`, `src/`: graph model and algorithms
-- `data/`: example networks (`network.txt` and disconnected `backup.txt`)
-- `output/`: generated traversal and analysis reports
-- `tests/`: small assertion-based test programs
-- `docs/algorithm.txt`: format and algorithm notes
+Alternatively, use `make` to build and `make test` to compile and run the small
+algorithm checks. In VS Code, open this folder and run `main.c` in the terminal
+with the Code Runner extension; the workspace setting compiles all project
+source files and leaves the terminal interactive for menu input.
 
-The `docs/screenshots/` directory is reserved for screenshots. A PDF report
-and flowchart image can be added there when their content is available.
+## Menu
+
+```text
+1. Initialize or reset network
+2. Add connection
+3. Display adjacency matrix
+4. Perform BFS traversal
+5. Perform DFS traversal
+6. Check path between two computers
+7. Find connected components
+8. Exit
+```
+
+Initialize the network first. Connections and searches use computer IDs from
+`0` to `computer_count - 1`. BFS and DFS begin at the ID you enter.
+
+See [docs/project_report.md](docs/project_report.md) for the project report and
+[docs/algorithm.txt](docs/algorithm.txt) for short algorithm notes. Follow
+[docs/sample_run.md](docs/sample_run.md) to practice a complete menu session.
