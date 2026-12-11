@@ -1,0 +1,5 @@
+Nodes: 6
+Edges: 6
+Average degree: 2.00
+Maximum degree: 3
+Isolated nodes: 0

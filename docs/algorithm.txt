@@ -1,0 +1,21 @@
+Network format
+--------------
+The input begins with two integers: vertex_count edge_count. Each following
+line contains two zero-based vertex indexes describing an undirected link.
+Node names default to Node0, Node1, and so on.
+
+Breadth-first search (BFS)
+-------------------------
+Start at vertex 0, mark it visited, and add it to a FIFO queue. Repeatedly
+remove the queue front and enqueue each unvisited neighbor. Runtime: O(V^2)
+with this adjacency-matrix representation; memory: O(V).
+
+Depth-first search (DFS)
+-----------------------
+Start at vertex 0 and recursively visit each unvisited neighbor. Runtime:
+O(V^2); memory: O(V) for visited state and recursion.
+
+Connectivity
+------------
+Repeated BFS from each unvisited vertex counts connected components. An
+undirected network is connected when it has exactly one component.
